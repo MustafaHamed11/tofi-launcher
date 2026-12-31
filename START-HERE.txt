@@ -1,0 +1,50 @@
+TOFI Launcher v1.6.0 — for ANY Windows PC
+==========================================
+
+This is a desktop app. It scans your real PC — your specs, your
+installed games, your background apps.
+
+Run it:
+  Double-click "TOFI Launcher.exe" (keep the folder together).
+  - First launch: your PC specs are scanned automatically (My PC tab)
+    and your PC is scanned for installed games (Steam, Epic, GOG,
+    Xbox, common folders). Found games appear in the Library.
+  - "Scan for games" re-scans anytime. "Add game" lets you browse
+    to any game .exe yourself.
+  - Opening the HTML in a browser will not work — use the app.
+
+From source instead (Node.js 18+):  npm install  then  npm start
+Build a Windows installer/portable .exe:  npm run dist  (best on Windows)
+
+Optimize PC tab:
+  - "Auto Optimize" (also in the Library header): one click THROTTLES
+    safe background apps only (Efficiency Mode + lower priority).
+    Windows Search, Start, taskbar and all system processes are
+    protected and can never be touched.
+  - Throttled apps are NOT frozen or disabled: they stay responsive,
+    and clicking one opens it instantly at full speed.
+    "Stop & restore all" returns everything to normal. Closing TOFI
+    also restores everything automatically.
+  - "Scan background apps" lists what is really running. Manual
+    "Pause (freeze)" is the stronger option; held apps wake on click
+    or Restore, and always come back fully.
+  - "Scan sizes" measures temp files and shader/thumbnail caches
+    (nothing is deleted until you confirm; locked files are skipped,
+    personal files are never touched).
+  - Quick wins: Game Mode + High Performance power plan (restorable).
+  - "Optimize & Play" on any game: throttles selected safe apps
+    (nothing frozen), launches the game, and auto-restores everything
+    when the game closes.
+  - Game cards show real banner art filling the portrait banner area
+    edge-to-edge, like Epic's library, with a playtime chip
+    (hours played in the launcher).
+  - Deleted/uninstalled games disappear automatically: the library is
+    checked against your disk on launch and on every scan. A game on a
+    disconnected external drive is kept with a "Drive offline" badge
+    (Play disabled) instead of being deleted.
+  - Removing a game (in its detail panel) puts it on the Removed
+    games list in Settings, so scans never add it back. Restore it
+    there anytime.
+
+Your library/settings are stored locally in %APPDATA%\TOFI Launcher.
+Uninstall: delete the app folder.

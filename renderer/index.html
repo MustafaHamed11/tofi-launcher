@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOFI Launcher</title>
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="logo"><div class="logo-badge"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 24h64v15H58v42H42V39H18z" fill="#fff"/><path d="M63 44l18 11-18 11z" fill="#a21caf"/></svg></div><div><strong>TOFI</strong><span>Launcher</span></div></div>
+    <nav>
+      <button class="nav-btn active" data-view="library">🕹️ Library</button>
+      <button class="nav-btn" data-view="mypc">💻 My PC</button>
+      <button class="nav-btn" data-view="optimize">🚀 Optimize PC</button>
+      <button class="nav-btn" data-view="settings">⚙️ Settings</button>
+    </nav>
+    <div class="side-foot">
+      <button id="themeToggle" class="neu-btn small">🌙 Dark mode</button>
+    </div>
+  </aside>
+
+  <main>
+    <header id="topbar">
+      <div class="search neu-inset"><span>🔍</span><input id="search" type="text" placeholder="Search games…"></div>
+      <select id="platformFilter" class="neu-select"><option value="">All platforms</option></select>
+      <select id="genreFilter" class="neu-select"><option value="">All genres</option></select>
+      <select id="sortBy" class="neu-select">
+        <option value="name">Sort: Name</option>
+        <option value="recent">Sort: Recently played</option>
+        <option value="playtime">Sort: Playtime</option>
+      </select>
+      <button id="autoOptBtnLib" class="neu-btn accent" title="Throttle safe background apps (Efficiency Mode) — they stay responsive and wake fully when clicked">🚀 Auto Optimize</button>
+      <button id="scanBtn" class="neu-btn">⟳ Scan for games</button>
+      <button id="addBtn" class="neu-btn accent">＋ Add game</button>
+    </header>
+
+    <section id="view-library" class="view">
+      <div id="libraryMeta" class="meta"></div>
+      <div id="grid"></div>
+      <div id="emptyState" class="empty neu-card" hidden>
+        <div class="empty-icon">🕹️</div>
+        <h2>Your library is empty</h2>
+        <p>Scan your PC for installed games (Steam, Epic, GOG, Xbox and common folders), or add a game manually by browsing to its .exe.</p>
+        <div class="row center">
+          <button class="neu-btn accent" onclick="document.getElementById('scanBtn').click()">⟳ Scan for games</button>
+          <button class="neu-btn" onclick="document.getElementById('addBtn').click()">＋ Add manually</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-mypc" class="view" hidden>
+      <div class="view-head"><h1>My PC</h1><button id="rescanBtn" class="neu-btn">⟳ Rescan</button></div>
+      <div id="specsGrid"></div>
+      <p class="hint">Graphics recommendations for every game are calculated from these specs.</p>
+    </section>
+
+    <section id="view-optimize" class="view" hidden>
+      <div class="view-head"><h1>🚀 Optimize PC</h1>
+        <div class="row">
+          <button id="optResumeAllBtn" class="neu-btn" hidden>▶ Restore all held/throttled apps</button>
+          <button id="optRefreshBtn" class="neu-btn">⟳ Scan background apps</button>
+        </div>
+      </div>
+
+      <div class="neu-card opt-card auto-opt-card">
+        <div class="view-head"><h3 style="margin:0">🚀 Auto Optimize</h3>
+          <span class="auto-pill" id="autoOptPill" hidden></span></div>
+        <p class="hint">One click <b>throttles safe background apps only</b> (Efficiency Mode + lower priority:
+          updaters, chat, sync, music helpers). Windows Search, Start, taskbar and all system processes are
+          <b>protected — never touched</b>. Throttled apps are <b>not frozen or disabled</b> — they stay
+          responsive, and <b>clicking one opens it instantly and restores full speed</b>.</p>
+        <div class="row" style="margin-top:12px">
+          <button id="autoOptBtn" class="neu-btn accent">🚀 Auto Optimize</button>
+          <button id="autoOptStopBtn" class="neu-btn danger" hidden>⏹ Stop &amp; restore all</button>
+          <span class="meta" id="autoOptMeta"></span>
+        </div>
+      </div>
+
+      <div class="neu-card opt-card">
+        <div class="view-head"><h3 style="margin:0">🧊 Background apps</h3><span class="meta" id="optProcMeta"></span></div>
+        <p class="hint"><b>Auto Optimize throttling</b> (above) is the gentle option — apps stay responsive.
+          <b>Pause (hold)</b> below is the stronger manual option: it fully freezes an app in place (no CPU,
+          nothing closed or lost) until you click it or press Resume.
+          <b>Protected</b> system processes (Search, Start, taskbar…) can never be touched.</p>
+        <div class="row" style="margin:12px 0">
+          <button id="optPauseBtn" class="neu-btn small">⏸ Pause selected (freeze)</button>
+          <button id="optResumeBtn" class="neu-btn small">▶ Restore selected</button>
+          <button id="optCloseBtn" class="neu-btn small danger">✕ Close selected</button>
+          <span class="meta" id="optSelMeta"></span>
+        </div>
+        <div id="optProcList"><p class="hint">Scan to see background apps running on your PC.</p></div>
+      </div>
+
+      <div class="neu-card opt-card">
+        <div class="view-head"><h3 style="margin:0">🗑️ Temp &amp; cache cleanup</h3>
+          <div class="row">
+            <button id="optScanTempBtn" class="neu-btn small">🔍 Scan sizes</button>
+            <button id="optCleanBtn" class="neu-btn accent small" disabled>🧹 Clean selected</button>
+          </div>
+        </div>
+        <p class="hint">Scanning only measures — nothing is deleted until you confirm. Only temp/cache locations are cleaned;
+          your Documents, Downloads and personal files are never touched. Locked/in-use files are skipped.</p>
+        <div id="optTempList"><p class="hint">Scan to see temp sizes on your PC — press “Scan sizes” (nothing is deleted).</p></div>
+      </div>
+
+      <div class="neu-card opt-card">
+        <h3 style="margin-top:0">⚡ Quick wins</h3>
+        <div id="optQuickWins"><p class="hint">Reading your Windows settings…</p></div>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view" hidden>
+      <h1>Settings</h1>
+      <div class="neu-card settings-card">
+        <h3>Appearance</h3>
+        <div class="row"><span>Theme</span>
+          <button class="neu-btn small" data-theme-set="light">☀️ Light</button>
+          <button class="neu-btn small" data-theme-set="dark">🌙 Dark</button>
+        </div>
+        <h3>Scan folders</h3>
+        <p class="hint">Extra folders checked during automatic scan (each subfolder is treated as a game).</p>
+        <div id="scanFolders"></div>
+        <button id="addFolderBtn" class="neu-btn small">＋ Add folder</button>
+        <h3>Removed games</h3>
+        <p class="hint">Games you removed from the library. Scans will not add them back — restore one to allow it again.</p>
+        <div id="ignoredGames"></div>
+        <h3>Danger zone</h3>
+        <button id="resetBtn" class="neu-btn small danger">Reset library</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="drawerOverlay" hidden></div>
+<aside id="drawer" hidden></aside>
+
+<div id="modalOverlay" hidden><div id="modal" class="neu-card"></div></div>
+<div id="toast" hidden></div>
+
+<script src="../src/engine.js"></script>
+<script src="../src/parsers.js"></script>
+<script src="../src/optimize.js"></script>
+<script src="../src/banners.js"></script>
+<script src="../src/library.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

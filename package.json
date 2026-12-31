@@ -1,0 +1,40 @@
+{
+  "author": "Mostafa Hamed",
+  "build": {
+    "appId": "com.mostafa.tofilauncher",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "src/**",
+      "assets/**",
+      "package.json"
+    ],
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "oneClick": false
+    },
+    "productName": "TOFI Launcher",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico"
+    }
+  },
+  "description": "TOFI Launcher \u2014 Neumorphism PC game launcher with hardware-aware graphics recommendations and PC optimization",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "license": "MIT",
+  "main": "main.js",
+  "name": "tofi-launcher",
+  "scripts": {
+    "dist": "electron-builder --win",
+    "start": "electron .",
+    "test": "node tests/test.js"
+  },
+  "version": "1.6.0"
+}

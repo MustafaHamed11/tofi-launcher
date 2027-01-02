@@ -8,7 +8,7 @@ A **Neumorphism** desktop game launcher for **any Windows PC** — gaming rigs, 
 
 On launch it automatically scans **your** PC: it reads your real specs (CPU, GPU, VRAM, RAM, storage, display resolution & refresh rate, Windows version), finds your installed games, and for every game generates **recommended graphics settings tailored to your hardware** — whatever that hardware is. Everything shown comes from the PC it runs on.
 
-![Version](https://img.shields.io/badge/version-1.6.0-7c3aed) ![Platform](https://img.shields.io/badge/platform-Windows-0078d4) ![Electron](https://img.shields.io/badge/Electron-33-47848f) ![Style](https://img.shields.io/badge/style-Neumorphism-e0e5ec) ![License](https://img.shields.io/badge/license-MIT-green)
+![Version](assets/badge-version.svg) ![Platform](assets/badge-platform.svg) ![Electron](assets/badge-electron.svg) ![Style](assets/badge-style.svg) ![License](assets/badge-license.svg)
 
 ## ⬇️ Download
 
